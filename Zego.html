@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ZEGO Store - Home</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-family: 'Audiowide', sans-serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: #bbb;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ff6a00;
+    }
+
+    .search-box {
+      position: relative;
+      display: inline-block;
+    }
+
+    .search-box input {
+      padding: 8px 35px 8px 12px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      background: #222;
+      color: #fff;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 18px;
+    }
+
+    .nav-icons i {
+      cursor: pointer;
+      color: #bbb;
+      transition: 0.3s;
+    }
+
+    .nav-icons i:hover {
+      color: #ff6a00;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #aaa;
+    }
+
+    .shop-btn {
+      background: linear-gradient(135deg, #ff6a00, #ff3c00);
+      color: #fff;
+      border: none;
+      padding: 14px 34px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 90, 0, 0.5);
+    }
+
+    .shop-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255, 90, 0, 0.8);
+    }
+
+    /* ---------- SECTION TITLE ---------- */
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin: 50px 0 25px;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .section-title::after {
+      content: '';
+      width: 80px;
+      height: 3px;
+      background: #ff6a00;
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ---------- PRODUCT GRID ---------- */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      padding: 30px 60px;
+    }
+
+    @media (max-width: 992px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 0 25px rgba(255, 90, 0, 0.6);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+
+    .card:hover img {
+      transform: scale(1.07);
+    }
+
+    .card h3 {
+      margin: 15px 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-section {
+      background: #111;
+      padding: 50px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .contact-logo {
+      font-family: 'Audiowide', sans-serif;
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #ff6a00;
+    }
+
+    .contact-details {
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #ccc;
+    }
+
+    .contact-details span {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .contact-icons {
+      margin-top: 25px;
+      font-size: 2rem;
+    }
+
+    .contact-icons a {
+      margin: 0 15px;
+      color: #bbb;
+      transition: 0.3s;
+    }
+
+    .contact-icons a:hover {
+      color: #ff6a00;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #0d0d0d;
+      color: #777;
+      text-align: center;
+      padding: 25px;
+      margin-top: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-icons a {
+      margin: 0 10px;
+      font-size: 1.5em;
+      color: #aaa;
+      transition: 0.3s;
+    }
+
+    .footer-icons a:hover {
+      color: #ff6a00;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="logo">ZEGO</div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#collections">Products</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search products...">
+      <i class="fas fa-search"></i>
+    </div>
+
+    <div class="nav-icons">
+      <i class="fas fa-user"></i>
+      <i class="fas fa-truck"></i>
+      <i class="fas fa-shopping-cart"></i>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero fade-in">
+    <h1>Premium Clothing by ZEGO</h1>
+    <p>DTF Printed • Luxury Comfort • Heavy Cotton</p>
+    <button id="shopNow" class="shop-btn">Shop Now</button>
+  </section>
+
+  <!-- Products -->
+  <h2 id="collections" class="section-title fade-in">Our Collections</h2>
+  <div class="products">
+    <div class="card fade-in" onclick="window.location.href='oversized.html'">
+      <img src="https://i.pinimg.com/1200x/2d/d7/b1/2dd7b1d5f2eb6e57ceda5985d8e234a0.jpg" alt="Oversized T-shirt">
+      <h3>Oversized T-shirt</h3>
+    </div>
+
+    <div class="card fade-in" onclick="window.location.href='Polo.html'">
+      <img src="https://i.pinimg.com/1200x/16/3b/0d/163b0d2aa9100b575da2295958915a48.jpg" alt="Polo T-shirt">
+      <h3>Polo T-shirt</h3>
+    </div>
+
+    <div class="card fade-in" onclick="window.location.href='Sweatshirt.html'">
+      <img src="https://i.pinimg.com/1200x/7e/30/64/7e3064847c8ef23c7c138323b9a8e98c.jpg" alt="Sweatshirt">
+      <h3>Sweatshirt</h3>
+    </div>
+
+    <div class="card fade-in" onclick="window.location.href='Hoodie.html'">
+      <img src="https://i.pinimg.com/1200x/35/14/6a/35146a0b423ab8d4cbf644c84958ff51.jpg" alt="Hoodie">
+      <h3>Hoodie</h3>
+    </div>
+
+    <div class="card fade-in" onclick="window.location.href='acidwash.html'">
+      <img src="https://i.pinimg.com/1200x/e0/3b/82/e03b82e731f4012ac8a05319713ecc37.jpg" alt="AcidWash T-shirt">
+      <h3>AcidWash T-shirt</h3>
+    </div>
+
+    <div class="card fade-in" onclick="window.location.href='coustom.html'">
+      <img src="https://i.pinimg.com/736x/d2/6e/30/d26e301d426c1122c373a7e90fc0735b.jpg" alt="Customized T-shirt">
+      <h3>Customized T-shirt with Graphics</h3>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section fade-in">
+    <div class="contact-logo">ZEGO</div>
+    <div class="contact-details"
+      style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px; text-align: center;">
+      <a href="https://wa.me/917339198372" target="_blank"
+        style="color: #fff; text-decoration: none; font-size: 18px; display: flex; align-items: center; gap: 10px; transition: color 0.3s;"
+        onmouseover="this.style.color='#ff6a00'" onmouseout="this.style.color='#fff'">
+        <i class="fab fa-whatsapp" style="color: #25D366; font-size: 28px;"></i> WhatsApp: +91 73391 98372
+      </a>
+      <a href="https://www.instagram.com/zegoteez" target="_blank"
+        style="color: #fff; text-decoration: none; font-size: 18px; display: flex; align-items: center; gap: 10px; transition: color 0.3s;"
+        onmouseover="this.style.color='#ff6a00'" onmouseout="this.style.color='#fff'">
+        <i class="fab fa-instagram" style="color: #E1306C; font-size: 28px;"></i> Instagram: @zegoteez
+      </a>
+      <a href="mailto:info.zegoclothing@gmail.com"
+        style="color: #fff; text-decoration: none; font-size: 18px; display: flex; align-items: center; gap: 10px; transition: color 0.3s;"
+        onmouseover="this.style.color='#ff6a00'" onmouseout="this.style.color='#fff'">
+        <i class="fas fa-envelope" style="color: #EA4335; font-size: 28px;"></i> info.zegoclothing@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 ZEGO. All Rights Reserved.</p>
+    <div class="footer-icons">
+      <a href="https://wa.me/917339198372" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/zegoteez" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <!-- ---------- SCRIPT ---------- -->
+  <script>
+    // Scroll to products
+    document.getElementById("shopNow").addEventListener("click", function () {
+      document.getElementById("collections").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Fade-in effect
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+</body>
+
+</html>
